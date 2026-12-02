@@ -1,52 +1,81 @@
-# Next · Kampus Match — Full-Stack Dating Web App
+# Kampus Match
 
-A mobile-first full-stack dating web application built with **Node.js**, **Express**, **MariaDB / InnoDB** (`mysql2/promise`), **WebSockets** (`ws`), and **Tailwind CSS** — redesigned to match the pink-and-white **Next** UI.
+A web application for matching university students. Users create a profile, browse other students, express interest, and are matched when the interest is mutual. An admin panel is included for moderation.
 
----
+## Features
 
-## Screens & Features
+- Registration and login with JWT cookie sessions
+- Profiles with bio, job, location and up to 6 photos
+- Discovery feed filtered by gender preference
+- Interest and match system
+- Admin dashboard for managing users
+- Installable as a PWA (web manifest and service worker)
 
-- **Login & Register**:
-  - Hero portrait login screen (`LOGIN HERE`) supporting `@username` or `email`, `password`, and `phone cell`, plus a `Quick Demo (@demo)` shortcut.
-  - Registration screen supporting `username`, `password`, `phone cell`, `email`, and `birthday` (`MM/DD/YYYY` or `YYYY-MM-DD`).
-- **For You (Swipe Deck)**:
-  - Full-bleed vertical photo cards with top `@username` badge and bottom photo pagination dots.
-  - Smooth velocity-aware swipe left (Pass) / swipe right (Like) / double-tap heart gestures.
-  - Tap `@username` to expand full profile details (age, bio, major, campus, shared interests).
-- **Search / What's Your Type**:
-  - Filter candidates by personality/vibe type (`Manly`, `Girly`, `Feminist`, `Musician`, `Funny`, `Perfectionist`, `Lover`, `Athlete`), popular interests, or free-text search.
-- **What Type You Are (Interest & Photo Studio)**:
-  - Fanned 3-card photo showcase upload (`POST /api/interests/showcase`).
-  - Interactive interest pills (`Music`, `Meme`, `Sports`, plus custom interests).
-  - Bulk interest import via `.txt`, `.csv`, or `.json` files (`POST /api/interests/upload-file`).
-- **Real-Time Chat**:
-  - Highlight banner for newly matched users (`Matched with you / Chat Now!!`).
-  - Conversations list with unread badges (`new chat ●`) and live read ticks (`✓` / `✓✓`).
-  - Instant messaging, typing indicators, and unmatch via WebSockets (`/ws`).
-- **Profile**:
-  - Primary square avatar upload (`POST /api/profile/avatar`), editable `@username`, birthday, phone, bio, major, campus, and quick demo account switcher.
+## Tech stack
 
----
+- Node.js, Express
+- MariaDB / MySQL
+- Vanilla JavaScript frontend (public/)
+- pm2 for process management
 
-## Getting Started
+## Project structure
 
-```powershell
-# 1. Install dependencies (if not already installed)
-npm install
+    server/
+      index.js       Entry point
+      config.js      Environment and app configuration
+      db.js          Database connection and schema setup
+      auth.js        JWT helpers
+      seed.js        Demo data
+      routes/        auth, profile, discover, interests, matches, admin
+    public/          Frontend (user app and admin panel)
+    docs/            Database documentation, ERD and schema.sql
 
-# 2. Optional: reset & seed demo data into MariaDB (Farrel_NextDB)
-npm run seed
+## Requirements
 
-# 3. Start the server
-npm start
-```
+- Node.js 18 or later
+- MariaDB 10.5+ or MySQL 8+
 
-Open **[http://localhost:3000](http://localhost:3000)** (best viewed in mobile viewport or phone browser).
+## Setup
 
----
+Clone the repository and install dependencies:
 
-## Assignment Database Documentation & ERD
+    git clone https://github.com/ucoksemeru552/Next.git
+    cd Next
+    npm install
 
-- **ERD Diagram (PNG)**: [`docs/database-erd.png`](docs/database-erd.png)
-- **Complete Schema DDL**: [`docs/schema.sql`](docs/schema.sql)
-- **Full Assignment Documentation (Data Dictionary, 3NF Analysis, SQL Queries, API Reference)**: [`docs/DATABASE_DOCUMENTATION.md`](docs/DATABASE_DOCUMENTATION.md)
+Create a database and a user with access to it, then add a .env file in the project root:
+
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_USER=your_db_user
+    DB_PASSWORD='your_db_password'
+    DB_NAME=your_db_name
+
+Quote the password if it contains # or other special characters.
+
+Start the server:
+
+    node server/index.js
+
+Tables are created automatically on first start. The full schema is also in docs/schema.sql.
+
+To load demo data (optional):
+
+    node server/seed.js
+
+## Production
+
+The app runs under pm2:
+
+    pm2 start server/index.js --name next-kampus-match
+    pm2 save
+
+Uploaded photos are stored in uploads/ and runtime data in data/. Both are excluded from version control and should be backed up separately.
+
+## Documentation
+
+Database design, tables and relationships are described in docs/DATABASE_DOCUMENTATION.md. The ER diagram is docs/database-erd.png.
+
+## Author
+
+Dio Nugroho
