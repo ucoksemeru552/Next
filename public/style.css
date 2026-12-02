@@ -1,0 +1,303 @@
+:root {
+  --pink-start: #ff69f8;
+  --pink-mid: #e85df9;
+  --pink-end: #d965ff;
+  --pink-soft: #f2a9f9;
+  --pink-pastel: #fdeeff;
+  --pink-gradient: linear-gradient(135deg, #ff70fb 0%, #e15df9 55%, #f86bff 100%);
+  --pink-gradient-h: linear-gradient(90deg, #ff5df5 0%, #df61ff 50%, #ff63f3 100%);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overscroll-behavior-y: none;
+}
+
+.bottom-safe-strip {
+  height: calc(38px + env(safe-area-inset-bottom, 0px));
+}
+
+.nav-pill-wrap {
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+.pink-gradient-bg {
+  background: var(--pink-gradient);
+}
+
+.pink-gradient-h {
+  background: var(--pink-gradient-h);
+}
+
+.pink-gradient-text {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pink-soft-title {
+  color: #f0a6f8;
+}
+
+.login-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(241, 108, 255, 0.45) 60%,
+    rgba(235, 84, 255, 0.94) 88%,
+    #ef57ff 100%
+  );
+}
+
+.underline-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1.25px solid #4b4b52;
+  background: transparent;
+  padding: 8px 2px;
+  font-size: 13.5px;
+  color: #222226;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.underline-input::placeholder {
+  color: #6b6b73;
+  font-weight: 400;
+}
+
+.underline-input:focus {
+  border-bottom-color: #e45cf9;
+}
+
+.btn-pink-pill {
+  background: linear-gradient(90deg, #ff70fb 0%, #df65ff 100%);
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px rgba(225, 93, 249, 0.32);
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.btn-pink-pill:active {
+  transform: scale(0.96);
+}
+
+.btn-outline-pink-pill {
+  background: #ffffff;
+  color: #222226;
+  border: 1.5px solid #c973ff;
+  border-radius: 9999px;
+  transition: background 0.15s ease, transform 0.14s ease;
+}
+
+.btn-outline-pink-pill:hover {
+  background: #fdf2ff;
+}
+
+.btn-outline-pink-pill:active {
+  transform: scale(0.96);
+}
+
+.pill-search-box {
+  border: 1.35px solid #1e1e22;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+.nav-pill-shell {
+  background: #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 6px 26px rgba(178, 72, 212, 0.22), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.nav-tab-btn {
+  color: #16161a;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.nav-tab-btn.active-tab {
+  color: #df4df7;
+}
+
+.nav-tab-btn.active-tab .nav-icon-wrap {
+  background: #fdeeff;
+}
+
+.nav-tab-btn:active {
+  transform: scale(0.92);
+}
+
+.fanned-card {
+  background: #fdeeff;
+  border-radius: 26px;
+  box-shadow: 0 10px 26px rgba(217, 94, 249, 0.18);
+  transition: transform 0.25s ease;
+}
+
+.avatar-square-box {
+  background: #fdeeff;
+  border-radius: 28px;
+  box-shadow: 0 10px 26px rgba(217, 94, 249, 0.16);
+}
+
+.dot-pink-glow {
+  background: radial-gradient(circle at 35% 35%, #ff85fb, #df53f9);
+  box-shadow: 0 0 8px rgba(235, 84, 255, 0.45);
+}
+
+/* Confetti & sheet animations */
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  opacity: 0.9;
+  animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Desktop UI enhancements (>= 1024px) */
+.desktop-nav-btn {
+  color: #3f3b47;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.desktop-nav-btn:hover {
+  background: #fdf2ff;
+  color: #b83de0;
+}
+
+.desktop-nav-btn.active-tab {
+  background: #fdeeff;
+  color: #d64cf7;
+  font-weight: 600;
+}
+
+.desktop-action-btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.desktop-action-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.desktop-action-btn:active {
+  transform: scale(0.94);
+}
+
+
+/* ---- Select (daerah) ---- */
+.select-region {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 24px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c74de6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 2px center;
+  background-size: 16px;
+}
+.select-region:invalid { color: #6b6b73; }
+
+/* ---- Region chips (inside Filter screen) ---- */
+.region-chip {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b853cf;
+  background: #fdeeff;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.region-chip:hover { background: #f9dcff; }
+.region-chip:active { transform: scale(0.94); }
+.region-chip-on {
+  color: #ffffff;
+  background: var(--pink-gradient);
+  box-shadow: 0 4px 12px rgba(225, 93, 249, 0.3);
+}
+
+/* ---- Swipe icon ---- */
+.swipe-stamp { will-change: transform, opacity; }
+
+/* ---- Small / short phones ---- */
+@media (max-width: 1023px) and (max-height: 720px) {
+  #screen-login > div:first-child { height: 34%; min-height: 150px; }
+  #screen-login h1 { font-size: 32px; }
+}
+@media (max-width: 360px) {
+  .region-chip { padding: 5px 12px; font-size: 11.5px; }
+}
+
+
+/* ---- Gender buttons (onboarding) ---- */
+.gender-btn {
+  padding: 10px 12px;
+  border-radius: 9999px;
+  border: 1.5px solid #e7c4f5;
+  background: #ffffff;
+  color: #6b5a75;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+.gender-btn:hover { background: #fdf2ff; }
+.gender-btn:active { transform: scale(0.96); }
+.gender-btn-on {
+  color: #ffffff;
+  background: var(--pink-gradient);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(225, 93, 249, 0.3);
+}
+.gender-btn-on:hover { background: var(--pink-gradient); }
+
+/* ---- Bubble pilihan daerah (Filter): scrollbar tipis & scroll tidak menular ke halaman ---- */
+.region-pop-list {
+  scrollbar-width: thin;
+  scrollbar-color: #e3a6f3 transparent;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.region-pop-list::-webkit-scrollbar { display: block; width: 6px; height: auto; }
+.region-pop-list::-webkit-scrollbar-thumb { background: #e3a6f3; border-radius: 9999px; }
+.region-pop-list::-webkit-scrollbar-track { background: transparent; }
+
+
+/* ---- Bio (onboarding): placeholder hitam & miring ---- */
+.bio-input::placeholder {
+  color: #000000;
+  font-style: italic;
+  opacity: 1;
+}
+

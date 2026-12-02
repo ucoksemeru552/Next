@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#ec5ef9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Next">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <title>Next · Find Your Soulmates</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-[#141118] lg:bg-[#faf5fc] text-[#222226] flex items-center justify-center h-[100dvh] max-h-[100dvh] overflow-hidden select-none">
+
+  <!-- Shared SVG Gradients -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <linearGradient id="next-pink-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff8cf9"/>
+        <stop offset="50%" stop-color="#ec5ef9"/>
+        <stop offset="100%" stop-color="#cf5dff"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Responsive App Viewport Shell (Mobile 430px / Desktop Fullscreen) -->
+  <div id="mobile-app-shell" class="w-full max-w-[430px] lg:max-w-none lg:w-screen h-[100dvh] max-h-[100dvh] bg-white flex flex-col lg:flex-row relative overflow-hidden shadow-2xl lg:shadow-none sm:border-x sm:border-black/10 lg:border-0">
+
+    <!-- ========================================================
+         SCREEN 1: LOGIN HERE (Mobile Stack / Desktop Split-Screen)
+         ======================================================== -->
+    <section id="screen-login" class="absolute inset-0 z-40 bg-white flex flex-col lg:flex-row hidden">
+      <!-- Hero Aesthetic Gradient Banner -->
+      <div class="relative h-[50%] min-h-[220px] lg:h-full lg:w-[55%] w-full overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#1f0d2b] via-[#6b1d8c] to-[#d946ef]">
+        <div class="absolute -top-16 -left-16 w-64 h-64 lg:w-96 lg:h-96 rounded-full bg-[#ff70fb]/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-4 right-[-40px] w-72 h-72 lg:w-[420px] lg:h-[420px] rounded-full bg-[#f86bff]/25 blur-3xl pointer-events-none"></div>
+
+        <!-- Centered Official Wordmark Logo -->
+        <div class="absolute inset-0 flex items-center justify-center px-8 pb-6 lg:pb-12 pointer-events-none">
+          <img src="/logos/logo-wordmark.png" alt="Next" class="w-52 max-w-[66%] lg:w-80 object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)]">
+        </div>
+
+        <!-- Top-Right Official Heart Mark Badge -->
+        <div class="absolute top-5 right-5 lg:top-8 lg:left-8 lg:right-auto z-10 flex items-center gap-3">
+          <div class="w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white shadow-md flex items-center justify-center p-2">
+            <img src="/logos/logo-mark.png" alt="Next" class="w-full h-full object-contain">
+          </div>
+          <span class="hidden lg:inline-flex px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold text-white tracking-wide">
+            Find Your Soulmates
+          </span>
+        </div>
+
+        <!-- Bottom-Left Giant LOGIN HERE -->
+        <div class="absolute bottom-5 left-5 lg:bottom-10 lg:left-10 z-10 pointer-events-none">
+          <h1 class="text-[42px] sm:text-[46px] lg:text-[56px] font-extrabold text-white leading-[0.9] tracking-tight uppercase">
+            LOGIN<br>HERE
+          </h1>
+          <p class="hidden lg:block text-sm text-white/80 font-normal mt-3.5 max-w-md leading-relaxed">
+            Discover campus connections by personality type, shared music, and real-time chat — built for mobile and desktop.
+          </p>
+        </div>
+      </div>
+
+      <!-- Login Form Side -->
+      <div class="flex-1 lg:w-[45%] lg:h-full bg-white flex flex-col lg:justify-center lg:px-14 overflow-y-auto">
+        <form id="form-login" class="flex-1 lg:flex-none lg:w-full lg:max-w-[380px] lg:mx-auto bg-white px-10 lg:px-0 pt-5 pb-5 flex flex-col justify-between lg:justify-center lg:gap-7 overflow-y-auto">
+          <div class="hidden lg:block">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#d64cf7] mb-1">Welcome back</p>
+            <h2 class="text-2xl font-bold text-[#1e1b24]">Sign in to your account</h2>
+          </div>
+
+          <div class="flex flex-col gap-4 lg:gap-5">
+            <input type="text" id="login-username" required autocomplete="username" placeholder="username or email"
+              class="underline-input">
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="password"
+              class="underline-input">
+            <input type="tel" id="login-phone" autocomplete="tel" placeholder="phone cell"
+              class="underline-input">
+            <div class="flex items-center gap-2.5">
+              <canvas id="captcha-canvas" width="140" height="46" aria-label="Captcha" class="block w-[118px] sm:w-[132px] h-auto flex-shrink-0 rounded-xl border border-[#efc4f9] select-none"></canvas>
+              <button type="button" id="btn-captcha-refresh" aria-label="Refresh captcha" title="Refresh captcha"
+                class="w-9 h-9 flex-shrink-0 rounded-full bg-[#fdf0ff] text-[#c74de6] hover:bg-[#fae2ff] flex items-center justify-center transition active:scale-90">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>
+              </button>
+              <input type="text" id="login-captcha" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="captcha"
+                class="underline-input min-w-0 flex-1 tracking-[0.2em]">
+            </div>
+            <p id="login-error" class="text-xs font-medium text-rose-500 text-center hidden -mt-1"></p>
+          </div>
+
+          <div class="flex flex-col items-center gap-2.5 pt-3">
+            <div class="flex items-center justify-center gap-4 w-full">
+              <button type="button" id="btn-goto-register"
+                class="btn-outline-pink-pill h-[42px] px-8 lg:flex-1 text-[13.5px] font-medium inline-flex items-center justify-center">
+                Register
+              </button>
+              <button type="submit"
+                class="btn-pink-pill h-[42px] px-10 lg:flex-1 text-[13.5px] font-medium inline-flex items-center justify-center">
+                Login
+              </button>
+            </div>
+            <button type="button" id="btn-install-login"
+              class="btn-install-pwa hidden mt-1 px-4 py-1.5 rounded-full bg-[#fdf0ff] border border-[#efc4f9] text-[11px] font-semibold text-[#b853cf] hover:bg-[#fae2ff] transition inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>
+              </svg>
+              Install App
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SCREEN 2: REGISTER (Mobile Full / Desktop Split-Screen)
+         ======================================================== -->
+    <section id="screen-register" class="absolute inset-0 z-40 bg-white flex flex-col lg:flex-row hidden overflow-y-auto lg:overflow-hidden">
+      <!-- Desktop Brand Showcase Side -->
+      <div class="hidden lg:flex lg:w-[46%] lg:h-full relative overflow-hidden bg-gradient-to-br from-[#1f0d2b] via-[#6b1d8c] to-[#d946ef] flex-col justify-between p-10 text-white flex-shrink-0">
+        <div class="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#ff70fb]/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-8 -left-16 w-80 h-80 rounded-full bg-[#f86bff]/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center p-2">
+            <img src="/logos/logo-mark.png" alt="Next" class="w-full h-full object-contain">
+          </div>
+          <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold tracking-wide">
+            Find Your Soulmates
+          </span>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center text-center px-4">
+          <img src="/logos/logo-wordmark.png" alt="Next" class="w-64 object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)] mb-6">
+          <p class="text-sm text-white/85 max-w-sm leading-relaxed">
+            Create your profile, share what type you are, and match with campus friends in real time.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap gap-2">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-medium">Match by Type</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-medium">Live Chat</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-medium">Desktop &amp; Mobile App</span>
+        </div>
+      </div>
+
+      <!-- Register Form Side -->
+      <div class="relative flex-1 flex flex-col overflow-y-auto lg:bg-[#fdf9fe] lg:px-8 lg:py-8">
+        <!-- Soft Pink Flowing S-Wave Background -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none lg:opacity-60" viewBox="0 0 390 844" preserveAspectRatio="none">
+          <path d="M-20 120 C 120 -20, 380 40, 410 220 C 430 350, 260 320, 250 470 C 240 620, 380 730, 390 860 L 180 860 C 110 660, 0 540, -20 340 Z"
+            fill="#fdf0ff"/>
+        </svg>
+
+        <!-- Subtle Back Button -->
+        <button type="button" id="btn-back-login"
+          class="absolute top-5 left-5 lg:top-7 lg:left-7 z-20 w-9 h-9 lg:w-auto lg:px-3.5 rounded-full flex items-center justify-center gap-1.5 text-[#c07ad4] hover:bg-[#fdeeff] transition"
+          title="Back to Login">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span class="hidden lg:inline text-xs font-semibold">Back to Login</span>
+        </button>
+
+        <form id="form-register" class="relative z-10 flex-1 lg:flex-none lg:my-auto lg:w-full lg:max-w-[440px] lg:mx-auto lg:bg-white lg:rounded-[32px] lg:shadow-[0_18px_50px_rgba(147,51,234,0.10)] lg:border lg:border-[#f5e1fa] flex flex-col justify-center gap-6 px-11 lg:px-10 pt-10 pb-6 lg:py-9">
+          <div>
+            <h1 class="text-[26px] font-bold text-[#f2a9f9] tracking-wide text-center uppercase mb-6">
+              REGISTER
+            </h1>
+
+            <div class="flex flex-col gap-4">
+              <input type="text" id="reg-username" required autocomplete="username" placeholder="username" class="underline-input">
+              <input type="password" id="reg-password" required minlength="6" autocomplete="new-password" placeholder="password" class="underline-input">
+              <input type="tel" id="reg-phone" autocomplete="tel" placeholder="phone cell" class="underline-input">
+              <input type="email" id="reg-email" required autocomplete="email" placeholder="email" class="underline-input">
+              <input type="text" id="reg-birthday" required placeholder="birthday"
+                onfocus="this.type='date'" onblur="if(!this.value)this.type='text'"
+                class="underline-input">
+            </div>
+
+            <p id="reg-error" class="text-xs font-medium text-rose-500 text-center mt-3 hidden"></p>
+          </div>
+
+          <div class="flex flex-col items-center gap-4 pt-1">
+            <span class="text-xs font-normal text-[#555]">or</span>
+
+            <div class="flex items-center justify-center gap-7">
+              <button type="button" id="btn-oauth-google" class="w-10 h-10 flex items-center justify-center hover:scale-105 transition" title="Continue with Google">
+                <svg class="w-9 h-9" viewBox="0 0 24 24">
+                  <path fill="url(#next-pink-grad)" d="M21.35 11.1H12v3.72h5.35c-.23 1.48-1.57 4.35-5.35 4.35-3.22 0-5.85-2.66-5.85-5.95s2.63-5.95 5.85-5.95c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.68 4.72 14.55 3.8 12 3.8 7.03 3.8 3 7.83 3 12.8s4.03 9 9 9c5.19 0 8.63-3.65 8.63-8.79 0-.59-.06-1.04-.14-1.48z"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-oauth-facebook" class="w-10 h-10 flex items-center justify-center hover:scale-105 transition" title="Continue with Facebook">
+                <svg class="w-9 h-9" viewBox="0 0 24 24">
+                  <path fill="url(#next-pink-grad)" d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/>
+                </svg>
+              </button>
+            </div>
+
+            <button type="submit" class="btn-pink-pill h-[42px] px-12 text-[13.5px] font-medium inline-flex items-center justify-center mt-1">
+              Register
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- ========================================================
+         SCREEN 2B: ONBOARDING - EDIT PROFIL (wajib setelah login pertama)
+         ======================================================== -->
+    <section id="screen-onboarding" class="absolute inset-0 z-40 bg-white flex flex-col lg:flex-row hidden overflow-y-auto lg:overflow-hidden">
+      <div class="hidden lg:flex lg:w-[46%] lg:h-full relative overflow-hidden bg-gradient-to-br from-[#1f0d2b] via-[#6b1d8c] to-[#d946ef] flex-col justify-between p-10 text-white flex-shrink-0">
+        <div class="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#ff70fb]/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-8 -left-16 w-80 h-80 rounded-full bg-[#f86bff]/20 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center p-2">
+            <img src="/logos/logo-mark.png" alt="Next" class="w-full h-full object-contain">
+          </div>
+          <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold tracking-wide">Find Your Soulmates</span>
+        </div>
+        <div class="relative z-10 flex flex-col items-center text-center px-4">
+          <img src="/logos/logo-wordmark.png" alt="Next" class="w-64 object-contain drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)] mb-6">
+          <p class="text-sm text-white/85 max-w-sm leading-relaxed">Tinggal satu langkah lagi. Pasang foto, pilih username, dan tentukan gender supaya kami bisa carikan yang cocok.</p>
+        </div>
+        <div class="relative z-10 flex flex-wrap gap-2">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-medium">Foto Profil</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-medium">Username</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-medium">Gender</span>
+        </div>
+      </div>
+
+      <div class="relative flex-1 flex flex-col overflow-y-auto lg:bg-[#fdf9fe] lg:px-8 lg:py-8">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none lg:opacity-60" viewBox="0 0 390 844" preserveAspectRatio="none">
+          <path d="M-20 120 C 120 -20, 380 40, 410 220 C 430 350, 260 320, 250 470 C 240 620, 380 730, 390 860 L 180 860 C 110 660, 0 540, -20 340 Z" fill="#fdf0ff"/>
+        </svg>
+
+        <form id="form-onboarding" class="relative z-10 flex-1 lg:flex-none lg:my-auto lg:w-full lg:max-w-[440px] lg:mx-auto lg:bg-white lg:rounded-[32px] lg:shadow-[0_18px_50px_rgba(147,51,234,0.10)] lg:border lg:border-[#f5e1fa] flex flex-col justify-center gap-5 px-11 lg:px-10 pt-10 pb-6 lg:py-9">
+          <div>
+            <h1 class="text-[26px] font-bold text-[#f2a9f9] tracking-wide text-center uppercase">Edit Profil</h1>
+            <p class="text-xs text-[#7c7585] text-center mt-1.5">Lengkapi dulu profilmu sebelum mulai.</p>
+          </div>
+
+          <!-- Foto profil -->
+          <div class="flex flex-col items-center">
+            <div id="onb-avatar-box" class="avatar-square-box w-[132px] h-[132px] flex items-center justify-center overflow-hidden cursor-pointer relative group">
+              <img id="onb-avatar-img" src="" alt="Foto profil" class="w-full h-full object-cover hidden">
+              <div id="onb-avatar-placeholder" class="text-[#f17dff] group-hover:scale-110 transition">
+                <svg class="w-11 h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="16" height="14" rx="2.5"/>
+                  <circle cx="8.5" cy="9" r="1.4" fill="currentColor" stroke="none"/>
+                  <path d="M4.5 16l4.2-4.2a1.2 1.2 0 0 1 1.7 0L13 14.5l2-2a1.2 1.2 0 0 1 1.7 0L19 15"/>
+                  <circle cx="18.5" cy="17.5" r="4" fill="#ef8bff" stroke="none"/>
+                  <path d="M18.5 15.8v3.4M16.8 17.5h3.4" stroke="#ffffff" stroke-width="1.6"/>
+                </svg>
+              </div>
+              <span class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-[#e15df9] shadow flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </div>
+            <p class="text-[11px] text-[#a37ab0] mt-2.5">Foto profil <span class="text-rose-400">*</span> &middot; ketuk untuk memilih</p>
+            <input type="file" id="onb-avatar-input" accept="image/*" class="hidden">
+          </div>
+
+          <!-- Username -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-[#a37ab0] mb-1">Username yang ditampilkan <span class="text-rose-400">*</span></label>
+            <div class="flex items-center border-b border-[#4b4b52]">
+              <span class="text-[13.5px] text-[#555] pr-0.5">@</span>
+              <input type="text" id="onb-username" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="username" class="w-full border-none bg-transparent py-2 text-[13.5px] text-[#222] outline-none">
+            </div>
+          </div>
+
+          <!-- Gender -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-[#a37ab0] mb-2">Gender <span class="text-rose-400">*</span></label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" class="gender-btn" data-gender="male">Laki-laki</button>
+              <button type="button" class="gender-btn" data-gender="female">Perempuan</button>
+            </div>
+            <p id="onb-gender-hint" class="text-[11px] text-[#a37ab0] mt-2 text-center min-h-[16px]"></p>
+          </div>
+
+          <!-- Daerah -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-[#a37ab0] mb-1">Daerah (kota) <span class="text-rose-400">*</span></label>
+            <select id="onb-region" required class="underline-input select-region"></select>
+          </div>
+
+          <!-- Bio (opsional) -->
+          <div>
+            <label class="block text-[10px] uppercase tracking-wide text-[#a37ab0] mb-1">Bio <span class="normal-case tracking-normal text-[#a37ab0]/80">(opsional)</span></label>
+            <textarea id="onb-bio" rows="3" maxlength="500" placeholder="Deskripsikan dirimu....." class="underline-input bio-input resize-none"></textarea>
+          </div>
+
+          <p id="onb-error" class="text-xs font-medium text-rose-500 text-center hidden -mt-2"></p>
+
+          <div class="flex flex-col items-center gap-2.5">
+            <button type="submit" class="btn-pink-pill h-[42px] px-12 text-[13.5px] font-medium inline-flex items-center justify-center">Simpan &amp; Mulai</button>
+            <button type="button" id="btn-onb-logout" class="text-[11px] font-medium text-[#a37ab0] hover:text-[#b853cf] transition py-1">Keluar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         DESKTOP LEFT NAVIGATION SIDEBAR (>= 1024px when logged in)
+         ======================================================== -->
+    <aside id="desktop-sidebar" class="hidden w-[264px] xl:w-[280px] flex-shrink-0 bg-white border-r border-[#f3daf8] flex-col justify-between p-5 z-20">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Header -->
+        <button type="button" id="btn-sidebar-brand" class="flex items-center gap-3 px-2 py-1 text-left group">
+          <img src="/logos/logo-mark.png" alt="Next" class="w-10 h-10 object-contain group-hover:scale-105 transition">
+          <div>
+            <div class="text-xl font-extrabold tracking-tight pink-gradient-text leading-none">next</div>
+            <div class="text-[11px] font-medium text-[#a37ab0] mt-0.5">Find Your Soulmates</div>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Links -->
+        <nav class="flex flex-col gap-1.5">
+          <button type="button" class="nav-tab-btn desktop-nav-btn active-tab w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-medium text-left" data-screen="for-you">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
+            <span>For You</span>
+          </button>
+
+          <button type="button" class="nav-tab-btn desktop-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-medium text-left" data-screen="search">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5h18l-7 8.5V19l-4-2v-3.5L3 5z"/>
+            </svg>
+            <span>Filter</span>
+          </button>
+
+          <button type="button" class="nav-tab-btn desktop-nav-btn relative w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-left" data-screen="chat-list">
+            <span class="flex items-center gap-3.5">
+              <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Chat</span>
+            </span>
+            <span class="nav-unread-dot hidden w-2.5 h-2.5 rounded-full dot-pink-glow"></span>
+          </button>
+
+          <button type="button" class="nav-tab-btn desktop-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-medium text-left" data-screen="what-type">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/>
+            </svg>
+            <span>What Type You Are</span>
+          </button>
+
+          <button type="button" class="nav-tab-btn desktop-nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-medium text-left" data-screen="profile">
+            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="9.2" r="2.6"/>
+              <path d="M6.8 18.2c1.2-2.2 3.1-3.4 5.2-3.4s4 1.2 5.2 3.4"/>
+            </svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom User Card & Utility Actions -->
+      <div class="flex flex-col gap-3 pt-4 border-t border-[#f5e1fa]">
+        <button type="button" id="btn-sidebar-profile" class="flex items-center gap-3 p-2.5 rounded-2xl hover:bg-[#fdf5ff] transition text-left w-full">
+          <img id="sidebar-user-avatar" src="" alt="Me" class="w-10 h-10 rounded-full object-cover border-2 border-[#f2a9f9] flex-shrink-0">
+          <div class="min-w-0 flex-1">
+            <div id="sidebar-user-name" class="text-xs font-bold text-[#1e1b24] truncate">Member</div>
+            <div id="sidebar-user-handle" class="text-[11px] text-[#a37ab0] truncate">@user</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-install-sidebar"
+            class="btn-install-pwa hidden flex-1 py-2 px-3 rounded-full bg-[#fdf0ff] border border-[#efc4f9] text-[11px] font-semibold text-[#b853cf] hover:bg-[#fae2ff] transition inline-flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>
+            </svg>
+            Install App
+          </button>
+          <button type="button" id="btn-sidebar-logout"
+            class="flex-1 py-2 px-3 rounded-full border border-[#eb9af9] text-[11px] font-semibold text-[#b853cf] hover:bg-[#fdf2ff] transition">
+            Log Out
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================================================
+         MAIN LOGGED-IN APP VIEWPORT
+         ======================================================== -->
+    <main class="flex-1 relative overflow-hidden flex flex-col bg-white lg:bg-[#faf5fc]">
+
+      <!-- ======================================================
+           SCREEN 3: FOR YOU (Mobile Full / Desktop Centered Deck)
+           ====================================================== -->
+      <section id="screen-for-you" class="app-screen absolute inset-0 bg-white lg:bg-[#faf5fc] flex flex-col z-10 select-none">
+
+        <!-- Top White Bar: Heart Logo | For You | Search Icon -->
+        <header class="h-[60px] lg:h-[68px] px-5 lg:px-8 bg-white lg:border-b lg:border-[#f5e1fa] flex items-center justify-between flex-shrink-0 z-20">
+          <button type="button" id="btn-foryou-logo" class="w-9 h-9 flex lg:hidden items-center justify-center hover:scale-105 transition" title="Refresh For You">
+            <img src="/logos/logo-mark.png" alt="Next" class="w-9 h-9 object-contain">
+          </button>
+
+          <div class="flex flex-col lg:flex-row items-center lg:gap-3">
+            <h1 class="text-[20px] lg:text-[22px] font-semibold pink-soft-title tracking-tight leading-none">For You</h1>
+            <button type="button" id="active-filter-chip"
+              class="hidden mt-1 lg:mt-0 px-2.5 py-0.5 lg:py-1 rounded-full bg-[#fdeeff] text-[#d64cf7] text-[10px] lg:text-xs font-semibold items-center gap-1 hover:bg-[#f9dcff] transition">
+              <span id="active-filter-label"></span>
+              <span>&times;</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-foryou-search" class="w-9 h-9 lg:w-auto lg:px-4 lg:py-2 lg:rounded-full lg:bg-[#fdf2ff] lg:border lg:border-[#f2c8fa] flex items-center justify-center gap-2 text-[#ee8bf9] lg:text-[#c74de6] hover:text-[#df4df7] lg:hover:bg-[#fae2ff] transition" title="Filter">
+            <svg class="w-6 h-6 lg:w-4 lg:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5h18l-7 8.5V19l-4-2v-3.5L3 5z"/>
+            </svg>
+            <span class="hidden lg:inline text-xs font-semibold">Filter</span>
+          </button>
+        </header>
+
+        <!-- Card Deck Stage (Mobile full-bleed / Desktop centered card frame + action bar) -->
+        <div class="relative flex-1 w-full overflow-hidden bg-[#f8ecfa] lg:bg-[#faf5fc] touch-none pb-[36px] lg:pb-6 lg:pt-5 lg:px-8 lg:flex lg:flex-col lg:items-center lg:justify-center lg:gap-4">
+          <div class="w-full h-full relative lg:w-[400px] lg:max-w-full lg:flex-1 lg:max-h-[620px] lg:rounded-[32px] lg:overflow-hidden lg:shadow-[0_20px_50px_rgba(147,51,234,0.14)] lg:border-2 lg:border-white lg:bg-[#f8ecfa]">
+            <div id="card-deck" class="w-full h-full relative touch-none select-none"></div>
+
+            <!-- Empty State -->
+            <div id="deck-empty" class="hidden absolute inset-0 flex-col items-center justify-center text-center px-8 pb-28 lg:pb-8 bg-[#fdf5ff] z-10">
+              <img id="empty-user-avatar" src="" alt="Me" class="w-20 h-20 rounded-full object-cover border-2 border-[#eb7df9] mb-4 shadow-md">
+              <h2 class="text-base font-bold text-[#222] mb-1">No more profiles</h2>
+              <p id="deck-empty-sub" class="text-xs text-[#666] mb-5 leading-relaxed">
+                You've seen everyone matching your current filter.
+              </p>
+              <div class="flex flex-col gap-2.5 w-full max-w-[230px]">
+                <button type="button" id="btn-deck-rewind" class="btn-pink-pill w-full py-2.5 text-xs font-semibold">
+                  Rewind Passed Profiles
+                </button>
+                <button type="button" id="btn-deck-reset" class="btn-outline-pink-pill w-full py-2.5 text-xs font-semibold">
+                  Reset All Profiles
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Swipe Action Bar -->
+          <div class="hidden lg:flex flex-col items-center gap-2 flex-shrink-0">
+            <div class="flex items-center justify-center gap-5">
+              <button type="button" id="btn-desktop-pass" class="desktop-action-btn w-13 h-13 w-[52px] h-[52px] rounded-full bg-white border border-[#f2c8fa] text-[#555] hover:text-rose-500 hover:border-rose-300 shadow-md flex items-center justify-center" title="Pass (Left Arrow)">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-desktop-info" class="desktop-action-btn w-11 h-11 rounded-full bg-white border border-[#f2c8fa] text-[#c74de6] hover:bg-[#fdf2ff] shadow-sm flex items-center justify-center" title="View Profile">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-desktop-report" class="desktop-action-btn w-11 h-11 rounded-full bg-white border border-rose-200 text-rose-500 hover:bg-rose-50 shadow-sm flex items-center justify-center" title="Report Profile">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 21V4"/>
+                  <path d="M5 4h11l-2 4.5L16 13H5"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-desktop-like" class="desktop-action-btn w-[52px] h-[52px] rounded-full btn-pink-pill text-white shadow-lg flex items-center justify-center" title="Like (Right Arrow)">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+            </div>
+            <p class="text-[11px] text-[#a37ab0]">Drag card or use &larr; Pass &middot; &rarr; Like</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ======================================================
+           SCREEN 4: SEARCH / WHAT'S YOUR TYPE
+           ====================================================== -->
+      <section id="screen-search" class="app-screen absolute inset-0 bg-white lg:bg-[#faf5fc] overflow-y-auto flex flex-col hidden z-10 pb-[112px] lg:pb-12">
+        <div class="w-full lg:max-w-[780px] lg:mx-auto flex-1 flex flex-col">
+          <!-- Top Rounded Search Pill -->
+          <div class="px-6 pt-5 pb-3 lg:px-8 lg:pt-8 flex-shrink-0">
+            <div class="pill-search-box flex items-center px-4 py-2 lg:py-2.5 gap-2 lg:shadow-xs">
+              <input type="text" id="type-search-input" placeholder="Search type or interest..." autocomplete="off"
+                class="flex-1 bg-transparent border-none text-sm text-[#222] placeholder:text-[#bbb] outline-none">
+              <button type="button" id="btn-run-search" class="text-[#1e1e22] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.6-3.6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="px-8 pt-3 pb-6 flex-1">
+            <h2 class="text-[22px] lg:text-[26px] font-medium pink-soft-title mb-5">Filter</h2>
+
+            <!-- Daerah (region) filter -->
+            <div class="mb-7">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#d58ae3] mb-3">Daerah</h3>
+              <div id="filter-region-chips" class="flex flex-wrap gap-2"></div>
+              <button type="button" id="btn-apply-filter" class="btn-pink-pill w-full lg:w-auto lg:px-10 py-2.5 text-xs font-semibold mt-4">
+                Lihat Profil
+              </button>
+            </div>
+
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#d58ae3] mb-2">Tipe</h3>
+
+            <!-- Core Types & Search Results List (2-col grid on desktop) -->
+            <div id="whats-your-type-list" class="flex flex-col gap-1 lg:grid lg:grid-cols-2 lg:gap-3">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div id="search-interests-section" class="mt-6 pt-4 border-t border-[#f3daf8] hidden">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[#d58ae3] mb-3">Popular Interests</h3>
+              <div id="search-interests-list" class="flex flex-col gap-1 lg:grid lg:grid-cols-2 lg:gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           SCREEN 5: WHAT TYPE YOU ARE
+           ====================================================== -->
+      <section id="screen-what-type" class="app-screen absolute inset-0 bg-white lg:bg-[#faf5fc] overflow-y-auto flex flex-col hidden z-10 pb-[110px] lg:pb-12">
+        <div class="w-full lg:max-w-[860px] lg:mx-auto flex-1 flex flex-col">
+          <!-- Top Rounded Search Pill -->
+          <div class="px-6 pt-5 pb-3 lg:px-8 lg:pt-8 flex-shrink-0">
+            <div class="pill-search-box flex items-center px-4 py-2 lg:py-2.5 gap-2 cursor-text" id="whattype-search-trigger">
+              <input type="text" id="whattype-search-input" placeholder="Search type or interest..." autocomplete="off"
+                class="flex-1 bg-transparent border-none text-sm text-[#222] placeholder:text-[#bbb] outline-none">
+              <span class="text-[#1e1e22] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.6-3.6"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="px-7 lg:px-8 pt-1 lg:pt-4 flex-1 flex flex-col lg:justify-center">
+            <div class="flex-1 lg:flex-none flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-12 lg:bg-white lg:rounded-[32px] lg:border lg:border-[#f3daf8] lg:shadow-[0_14px_40px_rgba(147,51,234,0.08)] lg:p-10">
+              <div class="w-full lg:w-auto flex flex-col items-center">
+                <h2 class="text-[22px] font-medium pink-soft-title text-center mb-4 lg:hidden">What Type You Are</h2>
+
+                <!-- Fanned Stack of 3 Pastel Pink Upload Cards -->
+                <div id="fanned-cards-stage" class="relative w-[186px] h-[228px] sm:w-[206px] sm:h-[252px] lg:w-[236px] lg:h-[292px] mx-auto my-1 cursor-pointer group" title="Tap to upload interest photo">
+                  <!-- Back card -->
+                  <div id="fanned-card-3" class="fanned-card absolute inset-0 overflow-hidden -translate-x-5 rotate-[-7deg] opacity-95 border border-white/80">
+                    <img id="fanned-img-3" src="" alt="" class="w-full h-full object-cover hidden">
+                  </div>
+                  <!-- Middle card -->
+                  <div id="fanned-card-2" class="fanned-card absolute inset-0 overflow-hidden -translate-x-1 rotate-[-2deg] opacity-95 border border-white/80">
+                    <img id="fanned-img-2" src="" alt="" class="w-full h-full object-cover hidden">
+                  </div>
+                  <!-- Front card -->
+                  <div id="fanned-card-1" class="fanned-card absolute inset-0 overflow-hidden translate-x-3 rotate-[4deg] flex items-center justify-center border border-white">
+                    <img id="fanned-img-1" src="" alt="" class="w-full h-full object-cover hidden">
+                    <div id="fanned-upload-icon" class="flex flex-col items-center justify-center gap-1.5 text-[#f17dff] group-hover:scale-110 transition">
+                      <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="16" height="14" rx="2.5"/>
+                        <circle cx="8.5" cy="9" r="1.4" fill="currentColor" stroke="none"/>
+                        <path d="M4.5 16l4.2-4.2a1.2 1.2 0 0 1 1.7 0L13 14.5l2-2a1.2 1.2 0 0 1 1.7 0L19 15"/>
+                        <circle cx="18.5" cy="17.5" r="4" fill="#ef8bff" stroke="none"/>
+                        <path d="M18.5 15.8v3.4M16.8 17.5h3.4" stroke="#ffffff" stroke-width="1.6"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <p class="hidden lg:block text-xs text-[#a37ab0] mt-4 text-center">Click cards to upload photo moments</p>
+              </div>
+
+              <!-- Interest Pill Tags -->
+              <div class="w-full lg:flex-1 flex flex-col items-center lg:items-start gap-3 lg:gap-4 mt-2 lg:mt-0">
+                <div class="hidden lg:block">
+                  <h2 class="text-[26px] font-medium pink-soft-title leading-tight">What Type You Are</h2>
+                  <p class="text-xs text-[#7c7585] mt-1">Select or add interests that describe your vibe.</p>
+                </div>
+
+                <div id="whattype-pills-wrap" class="flex flex-wrap items-center justify-center lg:justify-start gap-2 max-w-[330px] lg:max-w-none max-h-[230px] overflow-y-auto">
+                  <!-- Populated dynamically: Music, Meme, Sports + user's interests -->
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-3 w-full lg:w-auto mt-1">
+                  <button type="button" id="btn-open-add-interest"
+                    class="btn-outline-pink-pill px-9 py-1.5 lg:py-2 text-xs font-medium">
+                    Add
+                  </button>
+
+                  <button type="button" id="btn-whattype-next"
+                    class="btn-pink-pill px-12 py-2 text-sm font-medium">
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           SCREEN 6: PROFILE (Mobile Stack / Desktop 2-Column)
+           ====================================================== -->
+      <section id="screen-profile" class="app-screen absolute inset-0 bg-white lg:bg-[#faf5fc] overflow-y-auto flex flex-col hidden z-10 pb-[112px] lg:pb-12">
+        <div class="w-full lg:max-w-[920px] lg:mx-auto flex-1 flex flex-col">
+          <!-- Top Rounded Search Pill -->
+          <div class="px-6 pt-5 pb-3 lg:px-8 lg:pt-8 flex-shrink-0 lg:hidden">
+            <div class="pill-search-box flex items-center px-4 py-2 gap-2">
+              <input type="text" id="profile-search-input" placeholder="Search type or interest..." autocomplete="off"
+                class="flex-1 bg-transparent border-none text-sm text-[#222] placeholder:text-[#bbb] outline-none">
+              <span class="text-[#1e1e22] flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.6-3.6"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="px-7 lg:px-8 pt-1 lg:pt-8 flex flex-col">
+            <div class="flex items-center justify-between mb-4 lg:mb-6">
+              <h2 class="text-[22px] lg:text-[26px] font-medium pink-soft-title">Profile</h2>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-install-profile"
+                  class="btn-install-pwa hidden px-3 py-1 rounded-full bg-[#fdf0ff] border border-[#efc4f9] text-[11px] font-semibold text-[#b853cf] hover:bg-[#fae2ff] transition inline-flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>
+                  </svg>
+                  Install App
+                </button>
+                <button type="button" id="btn-logout"
+                  class="lg:hidden px-3.5 py-1 rounded-full border border-[#eb9af9] text-[11px] font-medium text-[#b853cf] hover:bg-[#fdf2ff] transition">
+                  Log Out
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col lg:grid lg:grid-cols-[300px_1fr] lg:gap-7 lg:items-start">
+              <!-- Center Pastel Square Avatar Upload Box -->
+              <div class="lg:col-start-1 lg:bg-white lg:rounded-[28px] lg:border lg:border-[#f3daf8] lg:p-6 lg:shadow-[0_12px_36px_rgba(147,51,234,0.06)] flex flex-col items-center">
+                <div id="profile-avatar-box"
+                  class="avatar-square-box w-[166px] h-[166px] lg:w-[210px] lg:h-[210px] mx-auto flex items-center justify-center overflow-hidden cursor-pointer relative group">
+                  <img id="profile-avatar-img" src="" alt="Profile Photo" class="w-full h-full object-cover hidden">
+                  <div id="profile-avatar-placeholder" class="text-[#f17dff] group-hover:scale-110 transition">
+                    <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="16" height="14" rx="2.5"/>
+                      <circle cx="8.5" cy="9" r="1.4" fill="currentColor" stroke="none"/>
+                      <path d="M4.5 16l4.2-4.2a1.2 1.2 0 0 1 1.7 0L13 14.5l2-2a1.2 1.2 0 0 1 1.7 0L19 15"/>
+                      <circle cx="18.5" cy="17.5" r="4" fill="#ef8bff" stroke="none"/>
+                      <path d="M18.5 15.8v3.4M16.8 17.5h3.4" stroke="#ffffff" stroke-width="1.6"/>
+                    </svg>
+                  </div>
+                  <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 text-[#e15df9] shadow flex items-center justify-center opacity-90 group-hover:opacity-100">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                  </span>
+                </div>
+                <p class="hidden lg:block text-[11px] text-[#a37ab0] mt-3">Click photo to change primary avatar</p>
+                <input type="file" id="profile-avatar-input" accept="image/*" class="hidden">
+              </div>
+
+              <!-- Core Underline Fields -->
+              <div class="px-5 lg:px-8 lg:py-7 mt-6 lg:mt-0 lg:col-start-2 lg:row-span-2 lg:bg-white lg:rounded-[28px] lg:border lg:border-[#f3daf8] lg:shadow-[0_12px_36px_rgba(147,51,234,0.06)] flex flex-col gap-3.5 lg:gap-4">
+                <div class="flex items-center border-b border-[#4b4b52]">
+                  <span class="text-[13.5px] text-[#555] pr-0.5">@</span>
+                  <input type="text" id="prof-username" placeholder="username" class="w-full border-none bg-transparent py-2 text-[13.5px] text-[#222] outline-none">
+                </div>
+                <input type="text" id="prof-birthday" placeholder="MM/DD/YYYY"
+                  onfocus="this.type='date'" onblur="if(!this.value)this.type='text'"
+                  class="underline-input">
+                <input type="tel" id="prof-phone" placeholder="phone cell" class="underline-input">
+
+                <!-- Extended Profile Controls -->
+                <input type="text" id="prof-name" placeholder="display name" class="underline-input">
+                <input type="text" id="prof-job" placeholder="major / role" class="underline-input">
+                <select id="prof-region" class="underline-input select-region"></select>
+                <input type="text" id="prof-location" placeholder="campus / city" class="underline-input">
+                <textarea id="prof-bio" rows="2" maxlength="500" placeholder="bio" class="underline-input resize-none"></textarea>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wide text-[#a37ab0] mb-1">My Type</label>
+                    <select id="prof-user-type" class="underline-input">
+                      <option value="">Select type</option>
+                      <option value="Manly">Manly</option>
+                      <option value="Girly">Girly</option>
+                      <option value="Feminist">Feminist</option>
+                      <option value="Musician">Musician</option>
+                      <option value="Funny">Funny</option>
+                      <option value="Perfectionist">Perfectionist</option>
+                      <option value="Lover">Lover</option>
+                      <option value="Athlete">Athlete</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wide text-[#a37ab0] mb-1">Gender</label>
+                    <select id="prof-gender" class="underline-input">
+                      <option value="">Pilih gender</option>
+                      <option value="male">Laki-laki</option>
+                      <option value="female">Perempuan</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="button" id="btn-save-profile" class="btn-pink-pill w-full lg:w-auto lg:self-end lg:px-10 py-2.5 text-xs font-semibold mt-2">
+                  Save Profile
+                </button>
+              </div>
+
+              <!-- Photo Gallery Strip -->
+              <div class="px-5 lg:px-6 pt-4 lg:py-5 mt-2 lg:mt-0 border-t lg:border lg:border-[#f3daf8] border-[#f5e1fa] pb-2 lg:col-start-1 lg:bg-white lg:rounded-[28px] lg:shadow-[0_12px_36px_rgba(147,51,234,0.06)]">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-xs font-semibold text-[#c57dd8]">My Photos (max 6)</span>
+                  <button type="button" onclick="document.getElementById('profile-multi-photo-input').click()" class="text-xs font-semibold text-[#df4df7] hover:underline">+ Add Photos</button>
+                </div>
+                <div id="profile-photo-grid" class="grid grid-cols-3 gap-2"></div>
+                <input type="file" id="profile-multi-photo-input" multiple accept="image/*" class="hidden">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           SCREEN 7: CHAT LIST (Mobile Full / Desktop Left Pane)
+           ====================================================== -->
+      <section id="screen-chat-list" class="app-screen absolute inset-0 lg:w-[340px] lg:right-auto lg:border-r lg:border-[#f3daf8] bg-white overflow-y-auto flex flex-col hidden z-10 pb-[112px] lg:pb-6">
+        <!-- Top Rounded Search Pill -->
+        <div class="px-6 pt-5 pb-3 flex-shrink-0">
+          <div class="pill-search-box flex items-center px-4 py-2 gap-2">
+            <input type="text" id="chat-search-input" placeholder="Search matches or messages..." autocomplete="off"
+              class="flex-1 bg-transparent border-none text-sm text-[#222] placeholder:text-[#bbb] outline-none">
+            <span class="text-[#1e1e22] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M20 20l-3.6-3.6"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="px-7 pt-2 flex-1 flex flex-col">
+          <h2 class="text-[22px] font-medium pink-soft-title mb-4">Chat</h2>
+
+          <!-- Top "Matched with you / Chat Now!!" highlight row -->
+          <div id="new-match-highlight-wrap" class="hidden mb-2">
+            <div id="new-match-highlight-row" class="flex items-center justify-between py-2 cursor-pointer hover:opacity-80 transition gap-3">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <img id="new-match-avatar" src="" alt="" class="w-11 h-11 rounded-full object-cover border-2 border-[#f2a9f9] flex-shrink-0 hidden">
+                <div class="min-w-0 flex-1">
+                  <p id="new-match-title" class="text-[15px] font-semibold text-[#111] truncate">Matched with you</p>
+                  <p class="text-[11px] font-medium text-[#333] mt-0.5">Chat Now!!</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="text-[11px] font-medium text-[#eba1f6]">new matched</span>
+                <span class="w-3.5 h-3.5 rounded-full dot-pink-glow inline-block"></span>
+              </div>
+            </div>
+            <div class="h-[1.25px] bg-[#1e1e22] mt-2 mb-3"></div>
+          </div>
+
+          <!-- Conversations Stream -->
+          <div id="chat-conversations-list" class="flex flex-col gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================
+           DESKTOP CHAT EMPTY PANE (Shown on >= 1024px when no thread open)
+           ====================================================== -->
+      <section id="desktop-chat-empty" class="hidden absolute inset-0 lg:left-[340px] bg-[#faf5fc] flex-col items-center justify-center text-center p-10 z-10">
+        <div class="w-20 h-20 rounded-full bg-white shadow-md border border-[#f3daf8] flex items-center justify-center p-4 mb-5">
+          <img src="/logos/logo-mark.png" alt="Next" class="w-full h-full object-contain">
+        </div>
+        <h3 class="text-lg font-bold text-[#1e1b24] mb-1">Your Messages</h3>
+        <p class="text-xs text-[#7c7585] max-w-xs leading-relaxed">
+          Select a match on the left to start chatting in real time, or keep swiping in For You.
+        </p>
+      </section>
+
+      <!-- ======================================================
+           SCREEN 7B: CHAT THREAD (Mobile Full / Desktop Right Pane)
+           ====================================================== -->
+      <section id="screen-chat-thread" class="app-screen absolute inset-0 lg:left-[340px] bg-white flex flex-col hidden z-30 lg:z-20">
+        <!-- Header -->
+        <header class="h-[64px] lg:h-[68px] px-4 lg:px-6 border-b border-[#f7e1fb] flex items-center justify-between bg-white flex-shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" id="btn-chat-back" class="w-9 h-9 lg:hidden rounded-full flex items-center justify-center text-[#333] hover:bg-[#fdf2ff] transition">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+
+            <div id="btn-chat-profile" class="flex items-center gap-2.5 cursor-pointer min-w-0">
+              <img id="chat-thread-avatar" src="" alt="Match" class="w-10 h-10 rounded-full object-cover border-2 border-[#f2a2fa] flex-shrink-0">
+              <div class="min-w-0">
+                <div id="chat-thread-name" class="text-sm font-bold text-[#111] truncate">Aisha</div>
+                <div id="chat-thread-handle" class="text-[11px] text-[#c774d8] truncate">@aisha</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" id="btn-chat-report" class="px-2.5 py-1 rounded-full border border-rose-200 text-[11px] font-medium text-rose-500 hover:bg-rose-50 transition inline-flex items-center gap-1" title="Report Account">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 21V4"/>
+                <path d="M5 4h11l-2 4.5L16 13H5"/>
+              </svg>
+              <span>Report</span>
+            </button>
+            <button type="button" id="btn-chat-unmatch" class="px-3 py-1 rounded-full border border-rose-200 text-[11px] font-medium text-rose-500 hover:bg-rose-50 transition">
+              Unmatch
+            </button>
+          </div>
+        </header>
+
+        <!-- Shared Interests Strip -->
+        <div id="chat-shared-banner" class="px-4 lg:px-6 py-2 bg-[#fdf5ff] border-b border-[#f7e1fb] flex items-center gap-1.5 flex-wrap hidden">
+          <span class="text-[11px] font-semibold text-[#c57dd8]">Shared:</span>
+          <div id="chat-shared-chips" class="flex gap-1.5 flex-wrap"></div>
+        </div>
+
+        <!-- Messages -->
+        <div id="chat-messages-box" class="flex-1 overflow-y-auto px-4 lg:px-8 py-4 lg:py-6 flex flex-col gap-2.5 bg-white lg:bg-[#fcf9fd]"></div>
+
+        <!-- Typing Indicator -->
+        <div id="chat-typing-row" class="px-5 lg:px-8 py-1 text-[11px] text-[#c57dd8] italic hidden">
+          <span id="chat-typing-text">typing...</span>
+        </div>
+
+        <!-- Message Composer -->
+        <form id="form-chat-send" class="p-3 lg:px-6 lg:py-4 border-t border-[#f7e1fb] bg-white flex items-center gap-2 flex-shrink-0">
+          <div class="flex-1 flex items-center bg-[#fdf5ff] border border-[#efc4f9] rounded-full pl-4 pr-1.5 py-1">
+            <input type="text" id="chat-message-input" placeholder="Say something..." autocomplete="off" maxlength="1000"
+              class="flex-1 bg-transparent border-none text-xs lg:text-sm text-[#222] placeholder:text-[#b48fc0] outline-none py-1.5">
+            <button type="submit" class="btn-pink-pill px-4 lg:px-6 py-1.5 lg:py-2 text-xs font-semibold flex-shrink-0">
+              Send
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- ========================================================
+         FLOATING WHITE PILL BOTTOM NAV + GRADIENT STRIP (Mobile Only)
+         ======================================================== -->
+    <div id="bottom-nav-wrap" class="nav-pill-wrap lg:hidden absolute inset-x-0 bottom-0 z-20 pointer-events-none hidden">
+      <!-- Bottom Pink Gradient Strip (Matches Screenshots 3-8) -->
+      <div class="pink-gradient-h bottom-safe-strip absolute inset-x-0 bottom-0 pointer-events-none"></div>
+
+      <!-- Floating White Pill Bar -->
+      <nav class="nav-pill-shell pointer-events-auto mx-auto w-[84%] max-w-[332px] h-[54px] px-5 flex items-center justify-between relative z-10">
+        <!-- 1. Home (For You) -->
+        <button type="button" class="nav-tab-btn active-tab flex items-center justify-center w-11 h-11 rounded-full" data-screen="for-you" title="For You">
+          <span class="nav-icon-wrap w-9 h-9 rounded-full flex items-center justify-center transition">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- 2. Chat -->
+        <button type="button" class="nav-tab-btn relative flex items-center justify-center w-11 h-11 rounded-full" data-screen="chat-list" title="Chat">
+          <span class="nav-icon-wrap w-9 h-9 rounded-full flex items-center justify-center transition">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </span>
+          <span id="nav-unread-dot" class="nav-unread-dot hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full dot-pink-glow"></span>
+        </button>
+
+        <!-- 3. Upload / What Type You Are -->
+        <button type="button" class="nav-tab-btn flex items-center justify-center w-11 h-11 rounded-full" data-screen="what-type" title="What Type You Are">
+          <span class="nav-icon-wrap w-9 h-9 rounded-full flex items-center justify-center transition">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- 4. Profile -->
+        <button type="button" class="nav-tab-btn flex items-center justify-center w-11 h-11 rounded-full" data-screen="profile" title="Profile">
+          <span class="nav-icon-wrap w-9 h-9 rounded-full flex items-center justify-center transition">
+            <svg class="w-[22px] h-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="9.2" r="2.6"/>
+              <path d="M6.8 18.2c1.2-2.2 3.1-3.4 5.2-3.4s4 1.2 5.2 3.4"/>
+            </svg>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ========================================================
+         MODAL: ADD CUSTOM INTEREST / FILE IMPORT (From "Add" Button)
+         ======================================================== -->
+    <div id="modal-add-interest" class="absolute inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-end lg:items-center justify-center lg:p-6 hidden">
+      <div class="bg-white w-full lg:max-w-[440px] rounded-t-[28px] lg:rounded-[28px] p-6 pb-8 lg:pb-6 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-[#222]">Add Your Interests</h3>
+          <button type="button" id="btn-close-add-interest" class="w-8 h-8 rounded-full bg-[#fdf2ff] text-[#df4df7] font-bold flex items-center justify-center">&times;</button>
+        </div>
+
+        <form id="form-add-custom-interest" class="flex gap-2 mb-5">
+          <input type="text" id="input-custom-interest" placeholder="Type interest (e.g. photography, anime)" maxlength="30" required
+            class="flex-1 border border-[#e7c4f5] rounded-full px-4 py-2 text-xs text-[#222] outline-none focus:border-[#df4df7]">
+          <button type="submit" class="btn-pink-pill px-5 py-2 text-xs font-semibold">Add</button>
+        </form>
+
+        <div class="border-t border-[#f6e4fb] pt-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-[#555]">Bulk Upload Interest File (.txt, .csv, .json)</span>
+            <button type="button" id="btn-load-sample-interests" class="text-[11px] font-semibold text-[#df4df7] hover:underline">Load sample</button>
+          </div>
+          <div id="interest-file-dropzone" class="border border-dashed border-[#d984f5] bg-[#fdf5ff] rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:bg-[#faeaff] transition">
+            <div>
+              <p class="text-xs font-semibold text-[#222]">Choose Interest File</p>
+              <p id="interest-file-name" class="text-[11px] text-[#888] mt-0.5">No file selected</p>
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-white border border-[#e7c4f5] text-[11px] font-semibold text-[#b853cf]">Browse</span>
+            <input type="file" id="interest-file-input" accept=".txt,.csv,.json" class="hidden">
+          </div>
+          <button type="button" id="btn-upload-interest-file" class="btn-pink-pill w-full py-2.5 text-xs font-semibold mt-3 hidden">
+            Import Interests
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL: UPLOAD INTEREST PHOTO SHOWCASE (From Fanned Cards)
+         ======================================================== -->
+    <div id="modal-showcase-upload" class="absolute inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-end lg:items-center justify-center lg:p-6 hidden">
+      <div class="bg-white w-full lg:max-w-[440px] rounded-t-[28px] lg:rounded-[28px] p-6 pb-8 lg:pb-6 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-[#222]">Upload Photo Moment</h3>
+          <button type="button" id="btn-close-showcase" class="w-8 h-8 rounded-full bg-[#fdf2ff] text-[#df4df7] font-bold flex items-center justify-center">&times;</button>
+        </div>
+
+        <form id="form-showcase-upload" class="flex flex-col gap-3">
+          <input type="text" id="showcase-interest-input" placeholder="Interest tag (e.g. Music, Coffee, Sports)" maxlength="30" required
+            class="border border-[#e7c4f5] rounded-full px-4 py-2.5 text-xs text-[#222] outline-none focus:border-[#df4df7]">
+
+          <div id="showcase-dropzone" class="border border-dashed border-[#d984f5] bg-[#fdf5ff] rounded-2xl p-4 text-center cursor-pointer hover:bg-[#faeaff] transition">
+            <img id="showcase-preview-img" src="" alt="Preview" class="hidden max-h-40 mx-auto rounded-xl object-cover mb-2">
+            <p id="showcase-drop-label" class="text-xs font-semibold text-[#b853cf]">Tap to select a photo</p>
+            <input type="file" id="showcase-file-input" accept="image/*" class="hidden" required>
+          </div>
+
+          <button type="submit" class="btn-pink-pill w-full py-2.5 text-xs font-semibold">
+            Upload Card
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL: PROFILE DETAIL SHEET (Tap @username badge or Chat Header)
+         ======================================================== -->
+    <div id="modal-profile-detail" class="bg-white lg:bg-black/45 lg:backdrop-blur-sm text-[#222] absolute inset-0 z-50 flex flex-col lg:items-center lg:justify-center lg:p-6 overflow-y-auto lg:overflow-hidden hidden animate-slide-up">
+      <div class="w-full flex-1 lg:flex-none lg:max-w-[460px] lg:max-h-[86vh] lg:rounded-[28px] lg:shadow-2xl bg-white flex flex-col lg:overflow-y-auto">
+        <div class="relative w-full aspect-[4/5] min-h-[340px] max-h-[420px] bg-[#f8ecfa] flex-shrink-0">
+          <div class="relative w-full h-full overflow-hidden lg:rounded-t-[28px]">
+            <div id="detail-carousel-track" class="h-full flex transition-transform duration-300"></div>
+            <div id="detail-indicators" class="absolute top-3 inset-x-4 flex gap-1 z-20"></div>
+            <div id="detail-carousel-prev" class="absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
+            <div id="detail-carousel-next" class="absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
+          </div>
+          <button id="btn-close-detail" type="button"
+            class="absolute -bottom-5 right-5 z-30 w-10 h-10 rounded-full btn-pink-pill flex items-center justify-center shadow-lg">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="px-6 pt-7 pb-6 flex flex-col gap-4 flex-1">
+          <div class="border-b border-[#f5e1fa] pb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="detail-name-age" class="text-2xl font-bold text-[#111]">Aisha, 24</h1>
+              <span id="detail-handle" class="px-3 py-0.5 rounded-full text-xs font-medium text-white pink-gradient-bg">@aisha</span>
+            </div>
+            <p id="detail-job-loc" class="text-xs text-[#666] mt-1"></p>
+            <p id="detail-type-badge" class="text-[11px] font-semibold text-[#d64cf7] mt-1"></p>
+          </div>
+
+          <div class="border-b border-[#f5e1fa] pb-3">
+            <h3 class="text-xs font-semibold text-[#c57dd8] mb-1">About</h3>
+            <p id="detail-bio" class="text-xs text-[#333] leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div class="pb-4">
+            <h3 class="text-xs font-semibold text-[#c57dd8] mb-2">Interests</h3>
+            <div id="detail-interests-cloud" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="pt-2 border-t border-[#f5e1fa] flex justify-end">
+            <button type="button" id="btn-detail-report" class="px-3.5 py-1.5 rounded-full border border-rose-200 text-rose-500 hover:bg-rose-50 text-[11px] font-semibold inline-flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 21V4"/>
+                <path d="M5 4h11l-2 4.5L16 13H5"/>
+              </svg>
+              <span>Report Account</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="detail-action-bar" class="sticky bottom-0 left-0 right-0 py-3 px-6 bg-white/95 border-t border-[#f5e1fa] flex items-center justify-center gap-5 z-40">
+          <button id="detail-btn-pass" type="button" class="btn-outline-pink-pill w-12 h-12 flex items-center justify-center text-[#555]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+          <button id="detail-btn-like" type="button" class="btn-pink-pill w-12 h-12 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL: MATCH CELEBRATION
+         ======================================================== -->
+    <div id="modal-match" class="absolute inset-0 z-50 flex items-center justify-center p-6 bg-white/95 lg:bg-black/40 backdrop-blur-md hidden">
+      <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+      <div class="relative z-10 text-center max-w-xs lg:max-w-sm w-full flex flex-col items-center lg:bg-white lg:p-8 lg:rounded-[32px] lg:shadow-2xl lg:border lg:border-[#f3daf8]">
+        <span class="px-3 py-1 rounded-full text-[10px] font-bold pink-gradient-bg text-white mb-2 shadow">NEW MATCH</span>
+        <h1 class="text-3xl font-extrabold pink-gradient-text mb-1">It&rsquo;s a Match!</h1>
+        <p id="match-subtitle" class="text-xs text-[#666] mb-6">You both liked each other.</p>
+
+        <div class="flex items-center justify-center -space-x-3 mb-6">
+          <img id="match-my-avatar" src="" alt="Me" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md">
+          <img id="match-their-avatar" src="" alt="Match" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md">
+        </div>
+
+        <div class="w-full flex gap-1.5 bg-[#fdf5ff] p-1.5 rounded-full border border-[#efc4f9] mb-3">
+          <input type="text" id="match-quick-input" placeholder="Say hi..." class="flex-1 bg-transparent border-none text-[#222] px-3 text-xs outline-none">
+          <button type="button" id="btn-match-send" class="btn-pink-pill text-xs font-semibold px-4 py-2">Send</button>
+        </div>
+
+        <button type="button" id="btn-match-keep-swiping" class="text-xs font-medium text-[#888] hover:text-[#222] transition py-1">
+          Keep Swiping
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         MODAL: REPORT ACCOUNT OR MESSAGE
+         ======================================================== -->
+    <div id="modal-report" class="absolute inset-0 z-[60] bg-black/45 backdrop-blur-[2px] flex items-end lg:items-center justify-center lg:p-6 hidden">
+      <div class="bg-white w-full lg:max-w-[440px] rounded-t-[28px] lg:rounded-[28px] p-6 pb-8 lg:pb-6 shadow-2xl animate-slide-up space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 21V4"/>
+                <path d="M5 4h11l-2 4.5L16 13H5"/>
+              </svg>
+            </span>
+            <div>
+              <h3 id="report-modal-title" class="text-base font-bold text-[#222] leading-tight">Report Account</h3>
+              <p id="report-modal-sub" class="text-xs text-[#888] mt-0.5">@user</p>
+            </div>
+          </div>
+          <button type="button" id="btn-close-report" class="w-8 h-8 rounded-full bg-[#fdf2ff] text-[#df4df7] flex items-center justify-center flex-shrink-0" aria-label="Close">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div id="report-msg-quote-box" class="hidden rounded-2xl bg-[#fdf5ff] border-l-4 border-[#e15df9] px-3.5 py-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-[#b853cf] mb-0.5">Reported Message</div>
+          <p id="report-msg-quote-text" class="text-xs text-[#222] break-words line-clamp-3"></p>
+        </div>
+
+        <form id="form-report" class="space-y-3.5">
+          <div>
+            <p class="text-[11px] font-semibold text-[#555] mb-2">Why are you reporting this?</p>
+            <div id="report-reasons-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div>
+            <textarea id="report-details-input" rows="2" maxlength="500" placeholder="Add extra details (optional)..."
+              class="w-full border border-[#e7c4f5] rounded-2xl px-3.5 py-2.5 text-xs text-[#222] placeholder:text-[#aaa] outline-none focus:border-[#df4df7] resize-none"></textarea>
+          </div>
+
+          <label id="report-extra-action-wrap" class="flex items-center gap-2 text-xs text-[#444] cursor-pointer select-none">
+            <input type="checkbox" id="report-extra-checkbox" class="accent-[#e15df9] rounded">
+            <span id="report-extra-label">Hide this profile from For You</span>
+          </label>
+
+          <p id="report-error" class="text-xs font-medium text-rose-500 hidden"></p>
+
+          <div class="flex items-center gap-2.5 pt-1">
+            <button type="button" id="btn-cancel-report" class="btn-outline-pink-pill flex-1 py-2.5 text-xs font-semibold">Cancel</button>
+            <button type="submit" id="btn-submit-report" class="btn-pink-pill flex-1 py-2.5 text-xs font-semibold">Submit Report</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="absolute bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-[70] bg-[#222] text-white px-4 py-2 rounded-full text-xs font-medium shadow-xl whitespace-nowrap hidden"></div>
+
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
+
+
+
+

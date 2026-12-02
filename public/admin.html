@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ec5ef9">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <title>Next · Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="min-h-screen">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================
+       ADMIN LOGIN SCREEN
+       ======================================================== -->
+  <section id="admin-login-screen" class="min-h-screen flex flex-col lg:flex-row hidden">
+    <div class="lg:w-[54%] relative overflow-hidden bg-gradient-to-br from-[#160b20] via-[#5c177d] to-[#d946ef] text-white p-8 lg:p-14 flex flex-col justify-between min-h-[260px]">
+      <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-[#ff70fb]/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-[#cf5dff]/25 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-white shadow-md flex items-center justify-center p-2">
+          <img src="/logos/logo-mark.png" alt="Next" class="w-full h-full object-contain">
+        </div>
+        <span class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold tracking-wide">
+          Next · Trust &amp; Operations
+        </span>
+      </div>
+
+      <div class="relative z-10 my-8 lg:my-0 flex flex-col items-start">
+        <img src="/logos/logo-wordmark.png" alt="Next" class="w-44 lg:w-64 object-contain mb-5 drop-shadow-lg">
+        <h1 class="text-3xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+          Admin Control<br>Center
+        </h1>
+        <p class="mt-3 text-sm lg:text-base text-white/80 max-w-md">
+          Manage dating profiles, verify badges, spotlight boosts, Cupid matchmaking, photo &amp; chat moderation, and safety reports in real time.
+        </p>
+      </div>
+
+      <div class="relative z-10 flex items-center gap-4 text-xs text-white/70">
+        <span>next.cmryhazelnut.net</span>
+        <span>&bull;</span>
+        <a href="/" class="inline-flex items-center gap-1 underline hover:text-white">
+          <span>Open Live Dating App</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex-1 bg-white flex items-center justify-center p-8 lg:p-14">
+      <form id="form-admin-login" class="w-full max-w-sm space-y-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#d64cf7] mb-1">Staff Portal</p>
+          <h2 class="text-2xl font-bold text-[#1e1b24]">Admin Sign In</h2>
+          <p class="text-xs text-[#7c6d89] mt-1">Sign in with your administrator credentials.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-[#5a4b66] mb-1.5" for="admin-login-username">Username</label>
+            <input id="admin-login-username" type="text" required autocomplete="username" placeholder="admin" class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#5a4b66] mb-1.5" for="admin-login-password">Password</label>
+            <input id="admin-login-password" type="password" required autocomplete="current-password" placeholder="••••••••••••" class="input-box">
+          </div>
+          <p id="admin-login-error" class="text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 hidden"></p>
+        </div>
+
+        <button type="submit" id="btn-admin-login-submit" class="btn-pink w-full py-3 text-sm">
+          Sign In to Dashboard
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       ADMIN DASHBOARD SHELL
+       ======================================================== -->
+  <div id="admin-shell" class="min-h-screen flex hidden">
+    <!-- Mobile Sidebar Overlay -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="admin-sidebar" class="admin-sidebar fixed lg:sticky top-0 left-0 z-50 h-screen w-64 flex-shrink-0 flex flex-col text-white transition-transform duration-200 -translate-x-full lg:translate-x-0">
+      <div class="px-5 py-5 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center p-1.5 shadow">
+            <img src="/logos/logo-mark.png" alt="Next" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <div class="font-extrabold text-base tracking-tight leading-none">Next Admin</div>
+            <div class="text-[11px] text-white/60 mt-0.5">Dating Ops Console</div>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="lg:hidden text-white/70 hover:text-white p-1" aria-label="Close menu">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+        <button data-view="overview" class="nav-item active">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="10" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="11" rx="1"/><rect x="16" y="3" width="3" height="14" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button data-view="users" class="nav-item">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.8c2.6.4 5 2.2 5 5.2"/></svg>
+          <span>Users &amp; Profiles</span>
+        </button>
+        <button data-view="photos" class="nav-item">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-6 6-2.5-2.5L3 19"/></svg>
+          <span>Photo Moderation</span>
+        </button>
+        <button data-view="matches" class="nav-item">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10.2A4.3 4.3 0 0 1 8.8 5.5c1.5 0 2.6.8 3.2 1.8.6-1 1.7-1.8 3.2-1.8a4.3 4.3 0 0 1 4.3 4.3C19.5 15.3 12 20 12 20z"/></svg>
+          <span>Cupid &amp; Matches</span>
+        </button>
+        <button data-view="messages" class="nav-item">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+          <span>Chat Moderation</span>
+        </button>
+        <button data-view="interests" class="nav-item">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9.5 9.5a2 2 0 0 1 0 2.8l-5.2 5.2a2 2 0 0 1-2.8 0L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>
+          <span>Interests &amp; Vibes</span>
+        </button>
+        <button data-view="reports" class="nav-item justify-between">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5V12c0 4.8 3.4 8.7 8 9.8 4.6-1.1 8-5 8-9.8V6.5L12 3z"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".7"/></svg>
+            <span>Safety &amp; Logs</span>
+          </span>
+          <span id="nav-reports-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">0</span>
+        </button>
+        <button data-view="settings" class="nav-item">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <span>Admin Settings</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-white/10 space-y-3">
+        <a href="/" target="_blank" rel="noopener"
+          class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white/90 transition">
+          <span>Open Live Dating App</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="min-w-0">
+            <div id="sidebar-admin-name" class="text-xs font-semibold truncate">admin</div>
+            <div id="sidebar-admin-role" class="text-[10px] uppercase tracking-wider text-pink-300">superadmin</div>
+          </div>
+          <button id="btn-admin-logout" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-rose-500/80 text-xs font-medium transition cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#f0e3f7] px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="btn-open-sidebar" class="lg:hidden w-9 h-9 rounded-xl bg-[#fdf2ff] text-[#a332c7] flex items-center justify-center font-bold" aria-label="Open menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="text-lg lg:text-xl font-bold text-[#1e1b24] leading-tight">Overview</h1>
+            <p id="page-subtitle" class="text-xs text-[#7c6d89]">Live platform health, swipe engagement &amp; match metrics</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span id="live-online-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="live-online-count">0</span> online
+          </span>
+          <button id="btn-refresh-view" class="btn-outline-pink px-3.5 py-1.5 text-xs inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Container -->
+      <main id="admin-main" class="flex-1 p-4 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+        <!-- Populated dynamically by admin.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODALS
+       ======================================================== -->
+
+  <!-- User Inspector / Editor Modal -->
+  <div id="modal-user" class="modal-backdrop hidden">
+    <div class="modal-panel w-full max-w-3xl p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-[#f2e6f8] pb-3">
+        <div>
+          <h3 id="modal-user-title" class="text-lg font-bold">User Inspector</h3>
+          <p id="modal-user-sub" class="text-xs text-[#7c6d89]"></p>
+        </div>
+        <button data-close-modal="modal-user" class="w-8 h-8 rounded-full bg-[#fdf2ff] text-[#a332c7] flex items-center justify-center cursor-pointer" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-user-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Create User Modal -->
+  <div id="modal-create-user" class="modal-backdrop hidden">
+    <div class="modal-panel w-full max-w-xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#f2e6f8] pb-3">
+        <h3 class="text-lg font-bold">Create Dating Profile</h3>
+        <button data-close-modal="modal-create-user" class="w-8 h-8 rounded-full bg-[#fdf2ff] text-[#a332c7] flex items-center justify-center cursor-pointer" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-create-user" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Username *</label>
+            <input name="username" required placeholder="johndoe" class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Display Name *</label>
+            <input name="name" required placeholder="John Doe" class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Email *</label>
+            <input name="email" type="email" required placeholder="john@kampus.test" class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Password *</label>
+            <input name="password" type="password" required minlength="6" placeholder="Min 6 chars" class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Birthday (18+) *</label>
+            <input name="birthdate" type="date" required value="2002-05-15" class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Phone</label>
+            <input name="phone" placeholder="0812..." class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Gender</label>
+            <select name="gender" class="input-box">
+              <option value="woman">Woman</option>
+              <option value="man">Man</option>
+              <option value="nonbinary">Non-binary</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Interested In</label>
+            <select name="interestedIn" class="input-box">
+              <option value="everyone">Everyone</option>
+              <option value="woman">Women</option>
+              <option value="man">Men</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Personality Vibe</label>
+            <select name="userType" class="input-box">
+              <option value="">None</option>
+              <option value="Lover">Lover</option>
+              <option value="Manly">Manly</option>
+              <option value="Girly">Girly</option>
+              <option value="Feminist">Feminist</option>
+              <option value="Musician">Musician</option>
+              <option value="Funny">Funny</option>
+              <option value="Perfectionist">Perfectionist</option>
+              <option value="Athlete">Athlete</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Daerah (kota)</label>
+            <input name="region" placeholder="Jakarta" class="input-box">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Location / Campus</label>
+            <input name="location" placeholder="Universitas ..." class="input-box">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Job / Major</label>
+          <input name="job" placeholder="Computer Science · UI" class="input-box">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Bio</label>
+          <textarea name="bio" rows="2" placeholder="Short dating bio..." class="input-box"></textarea>
+        </div>
+        <div class="flex items-center gap-5 pt-1 text-xs font-medium">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" name="isVerified" class="accent-[#e15df9]">
+            <svg class="w-3.5 h-3.5 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8"/></svg>
+            <span>Verified Badge</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" name="isBoosted" class="accent-[#e15df9]">
+            <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            <span>Spotlight Boost</span>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-create-user" class="btn-outline-pink px-5 py-2 text-xs">Cancel</button>
+          <button type="submit" class="btn-pink px-6 py-2 text-xs">Create Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chat Transcript Modal -->
+  <div id="modal-chat" class="modal-backdrop z-modal-chat hidden">
+    <div class="modal-panel w-full max-w-2xl p-5 sm:p-6 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-[#f2e6f8] pb-3">
+        <div>
+          <h3 id="modal-chat-title" class="text-lg font-bold">Match Transcript</h3>
+          <p id="modal-chat-sub" class="text-xs text-[#7c6d89]"></p>
+        </div>
+        <button data-close-modal="modal-chat" class="w-8 h-8 rounded-full bg-[#fdf2ff] text-[#a332c7] flex items-center justify-center cursor-pointer" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-chat-legend"></div>
+      <div id="modal-chat-body" class="bg-[#f7f1fb] border border-[#eadbf4] rounded-2xl p-4 space-y-3 max-h-[60dvh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Create Report Modal -->
+  <div id="modal-report-create" class="modal-backdrop hidden">
+    <div class="modal-panel w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#f2e6f8] pb-3">
+        <h3 class="text-lg font-bold">Log Safety Incident</h3>
+        <button data-close-modal="modal-report-create" class="w-8 h-8 rounded-full bg-[#fdf2ff] text-[#a332c7] flex items-center justify-center cursor-pointer" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-report-create" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Reported User *</label>
+          <select name="reportedId" id="report-target-select" required class="input-box"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Reason *</label>
+          <select name="reason" required class="input-box">
+            <option value="Fake profile / Catfishing">Fake profile / Catfishing</option>
+            <option value="Inappropriate photos">Inappropriate photos</option>
+            <option value="Harassment or abusive chat">Harassment or abusive chat</option>
+            <option value="Spam / Scam links">Spam / Scam links</option>
+            <option value="Underage suspicion">Underage suspicion</option>
+            <option value="Other policy violation">Other policy violation</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Details</label>
+          <textarea name="details" rows="3" placeholder="Incident summary..." class="input-box"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-report-create" class="btn-outline-pink px-5 py-2 text-xs">Cancel</button>
+          <button type="submit" class="btn-pink px-6 py-2 text-xs">Log Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="modal-lightbox" class="modal-backdrop z-modal-lightbox hidden">
+    <div class="relative max-w-2xl w-full flex flex-col items-center">
+      <button data-close-modal="modal-lightbox" class="mb-3 px-4 py-1.5 rounded-full bg-white text-[#1e1b24] text-xs font-bold shadow cursor-pointer inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <span>Close Preview</span>
+      </button>
+      <img id="lightbox-img" src="" alt="Preview" class="max-h-[78dvh] rounded-2xl shadow-2xl object-contain bg-black">
+      <div id="lightbox-caption" class="mt-3 text-xs text-white/90 font-medium"></div>
+    </div>
+  </div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
+
